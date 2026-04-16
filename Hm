@@ -1,0 +1,101 @@
+# Завдання 1
+def task1():
+    text = input("Введіть текст: ")
+    sentence_count = len(list(filter(lambda ch: ch in ".!?", text)))
+    print("Кількість речень:", sentence_count)
+
+
+# Завдання 2
+def task2():
+    text = input("Введіть рядок: ")
+
+    cleaned = "".join(filter(lambda ch: ch.isalnum(), text.lower()))
+
+    if cleaned == cleaned[::-1]:
+        print("Це паліндром!")
+    else:
+        print("Це НЕ паліндром!")
+
+# Завдання 3
+def task3():
+    text = input("Введіть текст: ")
+
+    reserved_words = {"python", "while", "for", "if", "else", "return"}
+
+    words = text.split()
+
+    result_words = list(map(
+        lambda w: w.upper() if w.strip(".,!?;:").lower() in reserved_words else w,
+        words
+    ))
+
+    print("Результат:", " ".join(result_words))
+
+# Завдання 4
+def task4():
+    text = input("Введіть рядок: ")
+    sym1 = input("Введіть перший символ: ")
+    sym2 = input("Введіть другий символ: ")
+
+    pos1 = text.find(sym1)
+    pos2 = text.find(sym2)
+
+    if pos1 == -1 or pos2 == -1 or pos1 > pos2:
+        print("Результат:", text)
+        return
+
+    result = text[:pos1] + text[pos2 + 1:]
+    print("Результат:", result)
+
+# Завдання 5
+def task5():
+    text = input("Введіть текст: ")
+    symbols = input("Введіть набір символів: ")
+
+    words = text.split()
+
+    filtered_words = list(filter(
+        lambda word: not any(map(lambda sym: sym in word, symbols)),
+        words
+    ))
+
+    print("Результат:", " ".join(filtered_words))
+
+# Завдання 6
+def task6():
+    text = input("Введіть текст: ")
+    words = text.split()
+
+    reversed_text = " ".join(words[::-1])
+    print("Зворотний текст:", reversed_text)
+
+tasks = {
+    "1": task1,
+    "2": task2,
+    "3": task3,
+    "4": task4,
+    "5": task5,
+    "6": task6
+}
+
+
+while True:
+    print("\nОберіть завдання:")
+    print("1 - Порахувати кількість речень")
+    print("2 - Перевірити паліндром")
+    print("3 - Зарезервовані слова -> UPPER")
+    print("4 - Видалити між символами")
+    print("5 - Видалити слова з символами")
+    print("6 - Перевернути текст по словах")
+    print("0 - Вийти")
+
+    choice = input("Ваш вибір: ")
+
+    if choice == "0":
+        print("Вихід.")
+        break
+
+    if choice in tasks:
+        tasks[choice]()
+    else:
+        print("Невірний вибір!")
